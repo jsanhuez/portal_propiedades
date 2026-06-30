@@ -1,0 +1,34 @@
+<ion-card class="tarjeta-propiedad">
+  <!-- Fotografía de la propiedad (ion-img). Solo se muestra si existe. -->
+  <ion-img
+    *ngIf="propiedad.foto"
+    [src]="propiedad.foto"
+    [alt]="propiedad.titulo"
+  ></ion-img>
+
+  <ion-card-header>
+    <ion-card-title class="titulo">{{ propiedad.titulo }}</ion-card-title>
+    <!-- Precio formateado con el pipe personalizado: CLP500,000 -->
+    <ion-card-subtitle class="precio">{{ propiedad.precio | precio }}</ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p class="descripcion">{{ propiedad.descripcion }}</p>
+
+    <div class="pie">
+      <!-- Fecha formateada con el pipe date de Angular -->
+      <span class="fecha">{{ propiedad.fecha | date: 'dd/MM/yyyy' }}</span>
+
+      <!-- Botón eliminar: maneja el evento click y avisa al padre (@Output) -->
+      <ion-button
+        fill="clear"
+        color="danger"
+        size="small"
+        (click)="onEliminar()"
+      >
+        <ion-icon slot="start" name="trash-outline"></ion-icon>
+        Eliminar
+      </ion-button>
+    </div>
+  </ion-card-content>
+</ion-card>
