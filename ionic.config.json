@@ -1,0 +1,7 @@
+{
+  "name": "portalPropiedades",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
