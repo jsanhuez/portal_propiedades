@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Listado Propiedades</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Estado de carga (se usa *ngIf) -->
+  <div *ngIf="cargando" class="estado">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando propiedades...</p>
+  </div>
+
+  <!-- Estado vacío: no hay propiedades publicadas -->
+  <div *ngIf="!cargando && propiedades.length === 0" class="estado">
+    <ion-icon name="home-outline" class="icono-vacio"></ion-icon>
+    <p>Aún no hay propiedades publicadas.</p>
+    <ion-button (click)="irACrear()">
+      <ion-icon slot="start" name="add"></ion-icon>
+      Publicar la primera
+    </ion-button>
+  </div>
+
+  <!-- Listado de propiedades (se usa *ngFor sobre el arreglo) -->
+  <ion-list *ngIf="!cargando && propiedades.length > 0" lines="none">
+    <app-propiedad-card
+      *ngFor="let propiedad of propiedades"
+      [propiedad]="propiedad"
+      (eliminar)="confirmarEliminacion($event)"
+    ></app-propiedad-card>
+  </ion-list>
+
+  <!-- Botón flotante para crear una nueva publicación -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button color="primary" (click)="irACrear()" title="Nueva propiedad">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
