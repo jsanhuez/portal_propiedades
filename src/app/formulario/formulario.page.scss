@@ -1,0 +1,60 @@
+// En escritorio limita el ancho del formulario y lo centra.
+form {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.errores {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 16px 8px;
+  font-size: 0.8rem;
+}
+
+.foto-contenedor {
+  position: relative;
+  margin: 20px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ion-color-light);
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+
+  .placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--ion-color-medium);
+
+    ion-icon {
+      font-size: 56px;
+      margin-bottom: 8px;
+    }
+  }
+
+  // Botón de cámara flotante sobre la imagen (esquina inferior izquierda)
+  .btn-camara {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    --padding-start: 12px;
+    --padding-end: 12px;
+    height: 48px;
+    width: 48px;
+    margin: 0;
+  }
+}
+
+.boton-guardar {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}

@@ -1,0 +1,108 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/propiedades"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Agregar Propiedad</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="formulario" (ngSubmit)="guardar()">
+    <ion-list lines="full">
+      <!-- TÍTULO -->
+      <ion-item>
+        <ion-input
+          labelPlacement="stacked"
+          formControlName="titulo"
+          placeholder="Ej: Departamento en Arriendo 2D Centro"
+        >
+          <div slot="label">
+            Título <ion-text color="danger">(Obligatorio)</ion-text>
+          </div>
+        </ion-input>
+      </ion-item>
+      <div class="errores" *ngIf="(titulo?.touched || enviado) && titulo?.invalid">
+        <ion-text color="danger" *ngIf="titulo?.errors?.['required']">
+          El título es obligatorio.
+        </ion-text>
+        <ion-text color="danger" *ngIf="titulo?.errors?.['minlength']">
+          El título debe tener al menos 5 caracteres.
+        </ion-text>
+      </div>
+
+      <!-- PRECIO -->
+      <ion-item>
+        <ion-input
+          type="number"
+          inputmode="numeric"
+          labelPlacement="stacked"
+          formControlName="precio"
+          placeholder="Ej: 500000"
+        >
+          <div slot="label">
+            Precio <ion-text color="danger">(Obligatorio)</ion-text>
+          </div>
+        </ion-input>
+      </ion-item>
+      <div class="errores" *ngIf="(precio?.touched || enviado) && precio?.invalid">
+        <ion-text color="danger" *ngIf="precio?.errors?.['required']">
+          El precio es obligatorio.
+        </ion-text>
+        <ion-text color="danger" *ngIf="precio?.errors?.['min']">
+          El precio debe ser mayor a 0.
+        </ion-text>
+      </div>
+
+      <!-- FOTOGRAFÍA -->
+      <div class="foto-contenedor">
+        <ion-img *ngIf="foto" [src]="foto" alt="Foto de la propiedad"></ion-img>
+        <div *ngIf="!foto" class="placeholder">
+          <ion-icon name="image-outline"></ion-icon>
+          <span>Sin fotografía</span>
+        </div>
+        <ion-button
+          class="btn-camara"
+          shape="round"
+          (click)="tomarFoto()"
+          title="Tomar fotografía"
+        >
+          <ion-icon slot="icon-only" name="camera"></ion-icon>
+        </ion-button>
+      </div>
+      <div class="errores" *ngIf="(fotoControl?.touched || enviado) && fotoControl?.invalid">
+        <ion-text color="danger">Debe capturar una fotografía.</ion-text>
+      </div>
+
+      <!-- DESCRIPCIÓN -->
+      <ion-item>
+        <ion-textarea
+          labelPlacement="stacked"
+          formControlName="descripcion"
+          [autoGrow]="true"
+          [counter]="true"
+          maxlength="2000"
+          [rows]="5"
+          placeholder="Describe la propiedad (mínimo 20 caracteres)"
+        >
+          <div slot="label">
+            Descripción <ion-text color="danger">(Obligatorio)</ion-text>
+          </div>
+        </ion-textarea>
+      </ion-item>
+      <div class="errores" *ngIf="(descripcion?.touched || enviado) && descripcion?.invalid">
+        <ion-text color="danger" *ngIf="descripcion?.errors?.['required']">
+          La descripción es obligatoria.
+        </ion-text>
+        <ion-text color="danger" *ngIf="descripcion?.errors?.['minlength']">
+          La descripción debe tener al menos 20 caracteres.
+        </ion-text>
+      </div>
+    </ion-list>
+
+    <ion-button expand="block" type="submit" class="ion-margin-top boton-guardar">
+      <ion-icon slot="start" name="save-outline"></ion-icon>
+      GUARDAR
+    </ion-button>
+  </form>
+</ion-content>
