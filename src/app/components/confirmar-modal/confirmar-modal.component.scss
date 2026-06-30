@@ -1,0 +1,20 @@
+.contenido-modal {
+  text-align: center;
+  padding: 16px 8px;
+
+  .icono {
+    font-size: 64px;
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 1rem;
+    color: var(--ion-color-dark);
+  }
+
+  .aviso {
+    color: var(--ion-color-medium);
+    font-size: 0.85rem;
+    margin-top: 8px;
+  }
+}
